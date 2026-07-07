@@ -48,12 +48,7 @@ int computeRollDelta(int prev, int next, int trend, [int digitCount = kDigitCoun
 ///
 /// Pass at most one of [staticTrend] / [trendFn]; if both are given,
 /// [staticTrend] wins.
-Trend resolveTrend({
-  Trend? staticTrend,
-  TrendFn? trendFn,
-  num? prevValue,
-  num? nextValue,
-}) {
+Trend resolveTrend({Trend? staticTrend, TrendFn? trendFn, num? prevValue, num? nextValue}) {
   final hasChange = prevValue != null && nextValue != null && prevValue != nextValue;
 
   // Static trend value: pass through.

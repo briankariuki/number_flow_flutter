@@ -9,22 +9,27 @@ const _spin = TimingConfig(duration: Duration(milliseconds: 800), curve: NumberF
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
-FlowRenderMixin _state(WidgetTester tester) =>
-    tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
+FlowRenderMixin _state(WidgetTester tester) => tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
 
 void main() {
   testWidgets('two value changes in the same frame still animate the second', (tester) async {
     num value = 100;
     late StateSetter setOuter;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        setOuter = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            setOuter = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -37,15 +42,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
 
     // The digits that differ between 250 and 617 must be rolling.
-    expect(_state(tester).animatingDigitKeys, isNotEmpty,
-        reason: 'second rapid change should still trigger a roll');
+    expect(_state(tester).animatingDigitKeys, isNotEmpty, reason: 'second rapid change should still trigger a roll');
 
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('617'), findsOneWidget);
   });
 
-  testWidgets('newly-appearing leading digits roll in (not just fade at final value)',
-      (tester) async {
+  testWidgets('newly-appearing leading digits roll in (not just fade at final value)', (tester) async {
     // An entering digit starts at 0 and rolls up to its value. A big jump like
     // 12 -> 82946 adds three leading digits; all of them
     // (plus the two that changed) must animate — otherwise a randomize/large
@@ -53,10 +56,14 @@ void main() {
     num value = 12;
     late StateSetter setOuter;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        setOuter = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            setOuter = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -64,9 +71,13 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
 
-    expect(_state(tester).animatingDigitKeys,
-        {'integer:0', 'integer:1', 'integer:2', 'integer:3', 'integer:4'},
-        reason: 'entering leading digits should roll in, not materialize at value');
+    expect(_state(tester).animatingDigitKeys, {
+      'integer:0',
+      'integer:1',
+      'integer:2',
+      'integer:3',
+      'integer:4',
+    }, reason: 'entering leading digits should roll in, not materialize at value');
 
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('82,946'), findsOneWidget);
@@ -80,10 +91,14 @@ void main() {
     num value = 1000;
     late StateSetter setOuter;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        setOuter = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            setOuter = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -99,23 +114,31 @@ void main() {
     final xMid = _state(tester).animatedXFor('integer:0')!;
     await tester.pumpAndSettle();
     final xEnd = _state(tester).animatedXFor('integer:0')!;
-    expect(xMid, closeTo(xEnd, 0.5),
-        reason: 'rapid re-change snaps the column to its final position');
+    expect(xMid, closeTo(xEnd, 0.5), reason: 'rapid re-change snaps the column to its final position');
     expect(find.bySemanticsLabel('7'), findsOneWidget);
   });
 
-  testWidgets('rapid randomize keeps digit columns distinct (no overlap) throughout the burst',
-      (tester) async {
+  testWidgets('rapid randomize keeps digit columns distinct (no overlap) throughout the burst', (tester) async {
     // The "$0100" overlap bug: mashing Randomize faster than the slide settles
     // left digits piled at the same x. Assert every multi-digit frame has
     // distinct, non-overlapping columns while the burst is in flight.
     num value = 1;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: value, locale: 'en_US', tabularNums: true, spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: value,
+              locale: 'en_US',
+              tabularNums: true,
+              spinTiming: _spin,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     final s = _state(tester);
@@ -134,8 +157,11 @@ void main() {
       final digits = s.debugInputs!.parts.where((p) => p.key.startsWith('integer')).length;
       final xs = [for (var k = 0; k < digits; k++) s.animatedXFor('integer:$k')!];
       for (var k = 0; k + 1 < xs.length; k++) {
-        expect(xs[k] - xs[k + 1], greaterThan(8),
-            reason: 'v=${burst[i]}: integer:$k and integer:${k + 1} overlap (xs=$xs)');
+        expect(
+          xs[k] - xs[k + 1],
+          greaterThan(8),
+          reason: 'v=${burst[i]}: integer:$k and integer:${k + 1} overlap (xs=$xs)',
+        );
       }
     }
 

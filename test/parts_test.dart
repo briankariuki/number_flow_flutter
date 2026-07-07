@@ -55,11 +55,7 @@ void main() {
     });
 
     test('percent: 0.856 -> integer digits 8,6 and a percent symbol', () {
-      final r = formatToKeyedParts(
-        0.856,
-        format: const NumberFlowFormat.percent(),
-        locale: 'en_US',
-      );
+      final r = formatToKeyedParts(0.856, format: const NumberFlowFormat.percent(), locale: 'en_US');
       final ints = r.parts.where((p) => p.key.startsWith('integer:')).toList();
       expect(ints.map((p) => p.digitValue), [8, 6]); // visual order
       expect(r.parts.any((p) => p.char == '%'), isTrue);
@@ -103,26 +99,14 @@ void main() {
 
   group('formatter caching', () {
     test('same options return the identical cached instance', () {
-      final a = getOrCreateFormatter(
-        const NumberFlowFormat.decimal(minFraction: 2),
-        'en_US',
-      );
-      final b = getOrCreateFormatter(
-        const NumberFlowFormat.decimal(minFraction: 2),
-        'en_US',
-      );
+      final a = getOrCreateFormatter(const NumberFlowFormat.decimal(minFraction: 2), 'en_US');
+      final b = getOrCreateFormatter(const NumberFlowFormat.decimal(minFraction: 2), 'en_US');
       expect(identical(a, b), isTrue);
     });
 
     test('different options return different instances', () {
-      final a = getOrCreateFormatter(
-        const NumberFlowFormat.decimal(minFraction: 1),
-        'en_US',
-      );
-      final b = getOrCreateFormatter(
-        const NumberFlowFormat.decimal(minFraction: 3),
-        'en_US',
-      );
+      final a = getOrCreateFormatter(const NumberFlowFormat.decimal(minFraction: 1), 'en_US');
+      final b = getOrCreateFormatter(const NumberFlowFormat.decimal(minFraction: 3), 'en_US');
       expect(identical(a, b), isFalse);
     });
   });

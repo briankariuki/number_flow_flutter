@@ -27,12 +27,7 @@ enum KeyedPartType { digit, symbol }
 /// `"fraction:0"` = tenths) so a digit animates to the same slot across value
 /// changes.
 class KeyedPart {
-  const KeyedPart({
-    required this.key,
-    required this.type,
-    required this.char,
-    required this.digitValue,
-  });
+  const KeyedPart({required this.key, required this.type, required this.char, required this.digitValue});
 
   /// Constructs a rolling-digit part.
   factory KeyedPart.digit(String key, int value) =>

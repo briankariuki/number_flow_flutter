@@ -2,8 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:number_flow_flutter/number_flow_flutter.dart';
 
-List<Map<String, String>> summarize(List<KeyedPart> parts) =>
-    parts.map((p) => {'key': p.key, 'char': p.char}).toList();
+List<Map<String, String>> summarize(List<KeyedPart> parts) => parts.map((p) => {'key': p.key, 'char': p.char}).toList();
 
 String chars(List<KeyedPart> parts) => parts.map((p) => p.char).join();
 
@@ -91,12 +90,20 @@ void main() {
       test('23:59 -> 11:59 PM', () => expect(chars(formatTimeToKeyedParts(23, 59, null, false, false)), '11:59 PM'));
 
       test('AM/PM chars have value-dependent keys', () {
-        final am = formatTimeToKeyedParts(9, 0, null, false, false)
-            .where((p) => p.key.startsWith('ampm:'))
-            .map((p) => p.key);
-        final pm = formatTimeToKeyedParts(14, 0, null, false, false)
-            .where((p) => p.key.startsWith('ampm:'))
-            .map((p) => p.key);
+        final am = formatTimeToKeyedParts(
+          9,
+          0,
+          null,
+          false,
+          false,
+        ).where((p) => p.key.startsWith('ampm:')).map((p) => p.key);
+        final pm = formatTimeToKeyedParts(
+          14,
+          0,
+          null,
+          false,
+          false,
+        ).where((p) => p.key.startsWith('ampm:')).map((p) => p.key);
         expect(am, ['ampm:AM:0', 'ampm:AM:1']);
         expect(pm, ['ampm:PM:0', 'ampm:PM:1']);
       });
@@ -105,9 +112,12 @@ void main() {
     group('digit values', () {
       test('all digit parts correct', () {
         final digits = formatTimeToKeyedParts(14, 30, 45, true, true).where((p) => p.isDigit);
-        expect({for (final d in digits) d.key: d.digitValue}, {
-          'h10': 1, 'h1': 4, 'm10': 3, 'm1': 0, 's10': 4, 's1': 5, //
-        });
+        expect(
+          {for (final d in digits) d.key: d.digitValue},
+          {
+            'h10': 1, 'h1': 4, 'm10': 3, 'm1': 0, 's10': 4, 's1': 5, //
+          },
+        );
       });
       test('symbols have digitValue -1', () {
         final syms = formatTimeToKeyedParts(14, 30, 45, true, true).where((p) => !p.isDigit);

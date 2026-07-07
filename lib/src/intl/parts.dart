@@ -73,8 +73,7 @@ void _parseMantissa(String mantissa, String decimalSep, List<RawPart> parts, int
     } else if (!inFraction) {
       flush();
       final prevDigit = i > 0 && isLocaleDigit(mantissa.codeUnitAt(i - 1), zeroCodePoint);
-      final nextDigit =
-          i < mantissa.length - 1 && isLocaleDigit(mantissa.codeUnitAt(i + 1), zeroCodePoint);
+      final nextDigit = i < mantissa.length - 1 && isLocaleDigit(mantissa.codeUnitAt(i + 1), zeroCodePoint);
       parts.add(RawPart(prevDigit && nextDigit ? 'group' : 'literal', ch));
     } else {
       flush();
@@ -89,12 +88,7 @@ void _parseMantissa(String mantissa, String decimalSep, List<RawPart> parts, int
 /// exponent (scientific/engineering notation) at the exponent separator.
 /// Emits `exponentSeparator` / `exponentMinusSign` / `exponentPlusSign` /
 /// `exponentInteger` parts.
-List<RawPart> parseNumberString(
-  String formatted,
-  String decimalSep,
-  int zeroCodePoint, {
-  String expSymbol = 'E',
-}) {
+List<RawPart> parseNumberString(String formatted, String decimalSep, int zeroCodePoint, {String expSymbol = 'E'}) {
   // Detect the exponent separator (the locale's EXP_SYMBOL, or a bare 'e'/'E').
   var exponentPos = -1;
   for (var i = 0; i < formatted.length; i++) {
@@ -132,11 +126,7 @@ List<RawPart> parseNumberString(
 /// Applies stable keying to [rawParts]. Integer digits are keyed right-to-left
 /// (ones = `integer:0`), fraction digits left-to-right (tenths = `fraction:0`),
 /// with signs/decimal/group/prefix/suffix keyed in place.
-List<KeyedPart> rawPartsToKeyedParts(
-  List<RawPart> rawParts, {
-  String prefix = '',
-  String suffix = '',
-}) {
+List<KeyedPart> rawPartsToKeyedParts(List<RawPart> rawParts, {String prefix = '', String suffix = ''}) {
   // Detect the zero codepoint from the actual output (authoritative).
   final rawString = rawParts.map((p) => p.value).join();
   final zeroCP = detectOutputZeroCodePoint(rawString);
@@ -265,18 +255,10 @@ KeyedPartsResult formatToKeyedParts(
 
   final decimalSep = formatter.symbols.DECIMAL_SEP;
   final zeroCP = detectOutputZeroCodePoint(formatted);
-  final rawParts = parseNumberString(
-    formatted,
-    decimalSep,
-    zeroCP,
-    expSymbol: formatter.symbols.EXP_SYMBOL,
-  );
+  final rawParts = parseNumberString(formatted, decimalSep, zeroCP, expSymbol: formatter.symbols.EXP_SYMBOL);
 
   final rawString = prefix + formatted + suffix;
   final rawChars = rawString.split('');
 
-  return KeyedPartsResult(
-    rawPartsToKeyedParts(rawParts, prefix: prefix, suffix: suffix),
-    rawChars,
-  );
+  return KeyedPartsResult(rawPartsToKeyedParts(rawParts, prefix: prefix, suffix: suffix), rawChars);
 }

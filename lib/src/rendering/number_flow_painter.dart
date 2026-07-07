@@ -150,8 +150,7 @@ class NumberFlowPainter extends CustomPainter {
   }
 
   ui.Paragraph _buildParagraph(String char, {required bool superscript}) {
-    final fontSize =
-        (textStyle.fontSize ?? nf.kDefaultFontSize) * (superscript ? nf.kSuperscriptScale : 1);
+    final fontSize = (textStyle.fontSize ?? nf.kDefaultFontSize) * (superscript ? nf.kSuperscriptScale : 1);
     final builder =
         ui.ParagraphBuilder(
             ui.ParagraphStyle(
@@ -220,9 +219,7 @@ class NumberFlowPainter extends CustomPainter {
     final c = wheel.scrollC;
     final slotX = slot.currentX;
     // A superscript digit wheel occupies a narrower column.
-    final slotWidth = slot.superscript
-        ? metrics.maxDigitWidth * nf.kSuperscriptScale
-        : metrics.maxDigitWidth;
+    final slotWidth = slot.superscript ? metrics.maxDigitWidth * nf.kSuperscriptScale : metrics.maxDigitWidth;
 
     // Clip rect includes the mask expansion so entering/exiting glyphs show.
     final clip = Rect.fromLTWH(
@@ -312,18 +309,8 @@ class NumberFlowPainter extends CustomPainter {
       _maskShader = ui.Gradient.linear(
         Offset(0, clipTop),
         Offset(0, clipTop + clipHeight),
-        const [
-          Color(0x00000000),
-          Color(0xFF000000),
-          Color(0xFF000000),
-          Color(0x00000000),
-        ],
-        [
-          0.0,
-          (top / clipHeight).clamp(0.0, 1.0),
-          (1 - bottom / clipHeight).clamp(0.0, 1.0),
-          1.0,
-        ],
+        const [Color(0x00000000), Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
+        [0.0, (top / clipHeight).clamp(0.0, 1.0), (1 - bottom / clipHeight).clamp(0.0, 1.0), 1.0],
       );
       _maskShaderTop = clipTop;
       _maskShaderHeight = clipHeight;
@@ -364,8 +351,7 @@ class NumberFlowPainter extends CustomPainter {
 }
 
 /// Digit value for a locale digit char (used when seeding wheels from parts).
-int digitValueForChar(String char, int zeroCodePoint) =>
-    localeDigitValue(char.codeUnitAt(0), zeroCodePoint);
+int digitValueForChar(String char, int zeroCodePoint) => localeDigitValue(char.codeUnitAt(0), zeroCodePoint);
 
 /// Clears the process-wide glyph [ui.Paragraph] cache used by the painter,
 /// disposing the cached paragraphs. Pair with [clearGlyphMetricsCache] if you

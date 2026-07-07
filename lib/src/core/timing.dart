@@ -60,8 +60,7 @@ class NumberFlowSpring {
   /// Damping — lower = more bounce/overshoot, higher = more settled.
   final double damping;
 
-  SpringDescription get description =>
-      SpringDescription(mass: mass, stiffness: stiffness, damping: damping);
+  SpringDescription get description => SpringDescription(mass: mass, stiffness: stiffness, damping: damping);
 
   /// A gentle, iOS-like spring: a little overshoot, quick settle.
   static const NumberFlowSpring ios = NumberFlowSpring(mass: 1, stiffness: 170, damping: 20);
@@ -71,10 +70,7 @@ class NumberFlowSpring {
 }
 
 /// How long a digit spins before settling: the 900ms NumberFlow deceleration.
-const TimingConfig kDefaultSpinTiming = TimingConfig(
-  duration: Duration(milliseconds: 900),
-  curve: NumberFlowCurve(),
-);
+const TimingConfig kDefaultSpinTiming = TimingConfig(duration: Duration(milliseconds: 900), curve: NumberFlowCurve());
 
 /// Default horizontal-reflow (transform) timing: slots sliding to new columns
 /// when the number's width changes. Uses a smooth, symmetric ease over the same
@@ -87,10 +83,7 @@ const TimingConfig kDefaultTransformTiming = TimingConfig(
 );
 
 /// Enter/exit opacity timing: 450ms ease-out.
-const TimingConfig kDefaultOpacityTiming = TimingConfig(
-  duration: Duration(milliseconds: 450),
-  curve: Curves.easeOut,
-);
+const TimingConfig kDefaultOpacityTiming = TimingConfig(duration: Duration(milliseconds: 450), curve: Curves.easeOut);
 
 /// No-op timing used when animations are disabled or reduce-motion is on.
 const TimingConfig kZeroTiming = TimingConfig(duration: Duration.zero, curve: Curves.linear);

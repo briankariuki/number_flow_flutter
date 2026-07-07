@@ -20,7 +20,9 @@ const _spin = TimingConfig(duration: Duration(milliseconds: 800), curve: NumberF
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
@@ -36,8 +38,10 @@ void _time(String label, int iterations, void Function() body) {
   sw.stop();
   final perOp = sw.elapsedMicroseconds / iterations;
   // ignore: avoid_print
-  print('BENCH  $label:  ${perOp.toStringAsFixed(2)} µs/op  '
-      '(${sw.elapsedMilliseconds} ms / $iterations)');
+  print(
+    'BENCH  $label:  ${perOp.toStringAsFixed(2)} µs/op  '
+    '(${sw.elapsedMilliseconds} ms / $iterations)',
+  );
 }
 
 void main() {
@@ -45,17 +49,21 @@ void main() {
     num v = 12345;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(
-          value: v,
-          format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
-          locale: 'en_US',
-          spinTiming: _spin,
-          spring: NumberFlowSpring.ios, // exercises motion blur + stagger path
-          style: _style,
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: v,
+              format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
+              locale: 'en_US',
+              spinTiming: _spin,
+              spring: NumberFlowSpring.ios, // exercises motion blur + stagger path
+              style: _style,
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     // Kick a roll so wheels are mid-animation (worst case: blur layers active).
@@ -81,9 +89,7 @@ void main() {
   });
 
   testWidgets('bench: unmasked settled paint() cost', (tester) async {
-    await tester.pumpWidget(
-      _host(const NumberFlow(value: 12345, mask: false, locale: 'en_US', style: _style)),
-    );
+    await tester.pumpWidget(_host(const NumberFlow(value: 12345, mask: false, locale: 'en_US', style: _style)));
     await tester.pump();
     final cp = tester.widget<CustomPaint>(
       find.descendant(of: find.byType(NumberFlow), matching: find.byType(CustomPaint)).first,
@@ -103,20 +109,26 @@ void main() {
     final values = List<num>.generate(30, (i) => 1000 + i);
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return SizedBox(
-          width: 900,
-          height: 600,
-          child: GridView.count(
-            crossAxisCount: 5,
-            children: [
-              for (final v in values)
-                Center(child: NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: _style)),
-            ],
-          ),
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return SizedBox(
+              width: 900,
+              height: 600,
+              child: GridView.count(
+                crossAxisCount: 5,
+                children: [
+                  for (final v in values)
+                    Center(
+                      child: NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: _style),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -134,8 +146,10 @@ void main() {
     }
     sw.stop();
     // ignore: avoid_print
-    print('BENCH  grid(30) animate:  ${(sw.elapsedMicroseconds / frames).toStringAsFixed(1)} µs/frame  '
-        '(${sw.elapsedMilliseconds} ms / $frames frames)');
+    print(
+      'BENCH  grid(30) animate:  ${(sw.elapsedMicroseconds / frames).toStringAsFixed(1)} µs/frame  '
+      '(${sw.elapsedMilliseconds} ms / $frames frames)',
+    );
 
     await tester.pumpAndSettle();
   });
@@ -144,14 +158,16 @@ void main() {
     final n = ValueNotifier<num>(0);
     addTearDown(n.dispose);
     await tester.pumpWidget(
-      _host(NumberFlow.scrub(
-        value: n,
-        format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
-        locale: 'en_US',
-        spinTiming: _spin,
-        tabularNums: true,
-        style: _style,
-      )),
+      _host(
+        NumberFlow.scrub(
+          value: n,
+          format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
+          locale: 'en_US',
+          spinTiming: _spin,
+          tabularNums: true,
+          style: _style,
+        ),
+      ),
     );
     await tester.pump();
 
@@ -163,8 +179,10 @@ void main() {
     }
     sw.stop();
     // ignore: avoid_print
-    print('BENCH  scrub 200 ticks:  ${(sw.elapsedMicroseconds / ticks).toStringAsFixed(1)} µs/tick  '
-        '(${sw.elapsedMilliseconds} ms / $ticks)');
+    print(
+      'BENCH  scrub 200 ticks:  ${(sw.elapsedMicroseconds / ticks).toStringAsFixed(1)} µs/tick  '
+      '(${sw.elapsedMilliseconds} ms / $ticks)',
+    );
 
     await tester.pumpAndSettle();
   });

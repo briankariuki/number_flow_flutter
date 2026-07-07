@@ -6,12 +6,7 @@ library;
 import 'package:flutter/material.dart' hide kDefaultFontSize;
 
 import '../core/constants.dart'
-    show
-        kDefaultMotionBlurVelocityScale,
-        kDigitCount,
-        kIosMotionBlur,
-        kIosDigitSquish,
-        kIosMotionBlurVelocityScale;
+    show kDefaultMotionBlurVelocityScale, kDigitCount, kIosMotionBlur, kIosDigitSquish, kIosMotionBlurVelocityScale;
 import '../core/timing.dart';
 import '../core/types.dart';
 import '../core/utils.dart' show kTimeDigitCounts, resolveTrend;
@@ -224,34 +219,26 @@ class TimeFlow extends StatefulWidget {
   State<TimeFlow> createState() => _TimeFlowState();
 }
 
-class _TimeFlowState extends State<TimeFlow>
-    with TickerProviderStateMixin<TimeFlow>, FlowRenderMixin<TimeFlow> {
+class _TimeFlowState extends State<TimeFlow> with TickerProviderStateMixin<TimeFlow>, FlowRenderMixin<TimeFlow> {
   bool _built = false;
 
   bool get _isIosPreset => identical(widget.spring, NumberFlowSpring.ios);
   double get _motionBlur => widget.motionBlur ?? (_isIosPreset ? kIosMotionBlur : 0.0);
   double get _motionBlurVelocityScale =>
-      widget.motionBlurVelocityScale ??
-      (_isIosPreset ? kIosMotionBlurVelocityScale : kDefaultMotionBlurVelocityScale);
+      widget.motionBlurVelocityScale ?? (_isIosPreset ? kIosMotionBlurVelocityScale : kDefaultMotionBlurVelocityScale);
   double get _digitSquish => widget.digitSquish ?? (_isIosPreset ? kIosDigitSquish : 0.0);
-  Duration get _staggerVal =>
-      widget.stagger ?? (_isIosPreset ? const Duration(milliseconds: 35) : Duration.zero);
+  Duration get _staggerVal => widget.stagger ?? (_isIosPreset ? const Duration(milliseconds: 35) : Duration.zero);
 
   /// A single monotonic number representing the whole time, so trend
   /// auto-detection behaves correctly across the seconds↔centiseconds boundary.
   num get _trendValue {
-    final totalSeconds =
-        (widget.hours ?? 0) * 3600 + widget.minutes * 60 + (widget.seconds ?? 0);
+    final totalSeconds = (widget.hours ?? 0) * 3600 + widget.minutes * 60 + (widget.seconds ?? 0);
     return totalSeconds * 100 + (widget.centiseconds ?? 0);
   }
 
   @override
-  Trend resolveFlowTrend(num? prev, num? next) => resolveTrend(
-    staticTrend: widget.trend,
-    trendFn: widget.trendFn,
-    prevValue: prev,
-    nextValue: next,
-  );
+  Trend resolveFlowTrend(num? prev, num? next) =>
+      resolveTrend(staticTrend: widget.trend, trendFn: widget.trendFn, prevValue: prev, nextValue: next);
 
   @override
   void didChangeDependencies() {
@@ -262,17 +249,11 @@ class _TimeFlowState extends State<TimeFlow>
   @override
   void didUpdateWidget(TimeFlow old) {
     super.didUpdateWidget(old);
-    _rebuild(
-      initial: false,
-      metricsDirty: old.style != widget.style || old.tabularNums != widget.tabularNums,
-    );
+    _rebuild(initial: false, metricsDirty: old.style != widget.style || old.tabularNums != widget.tabularNums);
   }
 
   void _rebuild({required bool initial, bool metricsDirty = false}) {
-    assert(
-      widget.centiseconds == null || widget.seconds != null,
-      'TimeFlow: centiseconds requires seconds to be set.',
-    );
+    assert(widget.centiseconds == null || widget.seconds != null, 'TimeFlow: centiseconds requires seconds to be set.');
 
     final style = effectiveFlowStyle(widget.style, tabularNums: widget.tabularNums);
     final parts = formatTimeToKeyedParts(

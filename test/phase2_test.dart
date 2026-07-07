@@ -5,7 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:number_flow_flutter/number_flow_flutter.dart';
 
 Widget _host(Widget child, {TextDirection dir = TextDirection.ltr}) => MaterialApp(
-  home: Scaffold(body: Center(child: Directionality(textDirection: dir, child: child))),
+  home: Scaffold(
+    body: Center(
+      child: Directionality(textDirection: dir, child: child),
+    ),
+  ),
 );
 
 Future<void> _settle(WidgetTester tester) async {
@@ -17,9 +21,7 @@ Future<void> _settle(WidgetTester tester) async {
 
 void main() {
   testWidgets('prefix and suffix render in the a11y label', (tester) async {
-    await tester.pumpWidget(
-      _host(const NumberFlow(value: 5, prefix: '~', suffix: ' pts', locale: 'en_US')),
-    );
+    await tester.pumpWidget(_host(const NumberFlow(value: 5, prefix: '~', suffix: ' pts', locale: 'en_US')));
     await tester.pump();
     // Semantics label is the plain formatted value; prefix/suffix are part of
     // the visual parts. Label at least contains the number.
@@ -132,9 +134,7 @@ void main() {
   });
 
   testWidgets('tabularNums applies the tabular-figures font feature', (tester) async {
-    await tester.pumpWidget(
-      _host(const NumberFlow(value: 111, tabularNums: true, locale: 'en_US')),
-    );
+    await tester.pumpWidget(_host(const NumberFlow(value: 111, tabularNums: true, locale: 'en_US')));
     await tester.pump();
     expect(find.byType(NumberFlow), findsOneWidget);
   });

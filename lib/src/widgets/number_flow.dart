@@ -89,8 +89,8 @@ class NumberFlow extends StatefulWidget {
     this.wheelSpacing = 1.2,
     this.onAnimationsStart,
     this.onAnimationsFinish,
-  })  : scrubValue = value,
-        value = 0;
+  }) : scrubValue = value,
+       value = 0;
 
   final num value;
 
@@ -171,19 +171,13 @@ class _NumberFlowState extends State<NumberFlow>
   bool get _isIosPreset => identical(widget.spring, NumberFlowSpring.ios);
   double get _motionBlur => widget.motionBlur ?? (_isIosPreset ? kIosMotionBlur : 0.0);
   double get _motionBlurVelocityScale =>
-      widget.motionBlurVelocityScale ??
-      (_isIosPreset ? kIosMotionBlurVelocityScale : kDefaultMotionBlurVelocityScale);
+      widget.motionBlurVelocityScale ?? (_isIosPreset ? kIosMotionBlurVelocityScale : kDefaultMotionBlurVelocityScale);
   double get _digitSquish => widget.digitSquish ?? (_isIosPreset ? kIosDigitSquish : 0.0);
-  Duration get _staggerVal =>
-      widget.stagger ?? (_isIosPreset ? const Duration(milliseconds: 35) : Duration.zero);
+  Duration get _staggerVal => widget.stagger ?? (_isIosPreset ? const Duration(milliseconds: 35) : Duration.zero);
 
   @override
-  Trend resolveFlowTrend(num? prev, num? next) => resolveTrend(
-    staticTrend: widget.trend,
-    trendFn: widget.trendFn,
-    prevValue: prev,
-    nextValue: next,
-  );
+  Trend resolveFlowTrend(num? prev, num? next) =>
+      resolveTrend(staticTrend: widget.trend, trendFn: widget.trendFn, prevValue: prev, nextValue: next);
 
   /// The value currently driving the display: the scrub notifier in scrub mode,
   /// otherwise the static [NumberFlow.value].
@@ -219,11 +213,7 @@ class _NumberFlowState extends State<NumberFlow>
   }
 
   void _rebuild({required bool initial, bool metricsDirty = false}) {
-    flowRebuild(
-      _inputsFor(),
-      initial: initial || !_built,
-      metricsDirty: metricsDirty,
-    );
+    flowRebuild(_inputsFor(), initial: initial || !_built, metricsDirty: metricsDirty);
     _built = true;
   }
 

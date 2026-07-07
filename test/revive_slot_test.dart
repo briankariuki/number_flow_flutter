@@ -11,23 +11,27 @@ const _spin = TimingConfig(duration: Duration(milliseconds: 800), curve: NumberF
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
-FlowRenderMixin _state(WidgetTester tester) =>
-    tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
+FlowRenderMixin _state(WidgetTester tester) => tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
 
 void main() {
-  testWidgets('a slot dropped then re-added mid-exit is revived and rolls (not snapped)',
-      (tester) async {
+  testWidgets('a slot dropped then re-added mid-exit is revived and rolls (not snapped)', (tester) async {
     num value = 835; // has integer:2 (the leading 8)
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -35,8 +39,7 @@ void main() {
     set(() => value = 12);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 16));
-    expect(_state(tester).exitingKeys, contains('integer:2'),
-        reason: 'integer:2 should be mid-exit');
+    expect(_state(tester).exitingKeys, contains('integer:2'), reason: 'integer:2 should be mid-exit');
 
     // Before the fade finishes, grow again so integer:2 is needed once more.
     set(() => value = 459);
@@ -45,24 +48,29 @@ void main() {
 
     // It must no longer be exiting, and it must be ROLLING to its new value (4)
     // rather than snapped into place.
-    expect(_state(tester).exitingKeys, isNot(contains('integer:2')),
-        reason: 'revived slot must leave the exiting set');
-    expect(_state(tester).animatingDigitKeys, contains('integer:2'),
-        reason: 'revived slot should roll to its new value, not snap');
+    expect(_state(tester).exitingKeys, isNot(contains('integer:2')), reason: 'revived slot must leave the exiting set');
+    expect(
+      _state(tester).animatingDigitKeys,
+      contains('integer:2'),
+      reason: 'revived slot should roll to its new value, not snap',
+    );
 
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('459'), findsOneWidget);
   });
 
-  testWidgets('revived slot fades back to full opacity (no ghost/partial digit)',
-      (tester) async {
+  testWidgets('revived slot fades back to full opacity (no ghost/partial digit)', (tester) async {
     num value = 500;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -79,15 +87,18 @@ void main() {
     expect(_state(tester).exitingKeys, isEmpty);
   });
 
-  testWidgets('a genuinely new digit enters partly-visible (not from zero opacity)',
-      (tester) async {
+  testWidgets('a genuinely new digit enters partly-visible (not from zero opacity)', (tester) async {
     num value = 9;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: value, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -96,8 +107,7 @@ void main() {
     // It should already be clearly visible (starts at ~0.35), not ~0.
     final o = _state(tester).opacityFor('integer:1');
     expect(o, isNotNull);
-    expect(o!, greaterThanOrEqualTo(0.3),
-        reason: 'entering digit should be visible immediately, not fade from 0');
+    expect(o!, greaterThanOrEqualTo(0.3), reason: 'entering digit should be visible immediately, not fade from 0');
 
     await tester.pumpAndSettle();
     expect(_state(tester).opacityFor('integer:1'), closeTo(1.0, 0.001));

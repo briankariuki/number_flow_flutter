@@ -89,8 +89,7 @@ List<CharLayout> computeKeyedLayout(
   final chars = <CharLayout>[];
 
   for (final part in orderedParts) {
-    final isSuperscript =
-        part.key.startsWith('exponentInteger:') || part.key.startsWith('exponentSign:');
+    final isSuperscript = part.key.startsWith('exponentInteger:') || part.key.startsWith('exponentSign:');
     final isDigit = part.type == KeyedPartType.digit;
 
     // For digit parts, use the locale digit character (what the wheel renders).
@@ -102,9 +101,7 @@ List<CharLayout> computeKeyedLayout(
     // Rolling digit slots always occupy maxDigitWidth (the painter draws the
     // wheel at that width), keeping columns aligned as digits change. Symbols
     // use their own measured advance width.
-    final rawWidth = isDigit
-        ? metrics.maxDigitWidth
-        : (metrics.charWidths[displayChar] ?? metrics.maxDigitWidth);
+    final rawWidth = isDigit ? metrics.maxDigitWidth : (metrics.charWidths[displayChar] ?? metrics.maxDigitWidth);
     final width = isSuperscript ? rawWidth * kSuperscriptScale : rawWidth;
 
     chars.add(

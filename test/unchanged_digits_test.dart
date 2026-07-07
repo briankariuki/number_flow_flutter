@@ -12,7 +12,9 @@ import 'package:number_flow_flutter/src/widgets/flow_render.dart';
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 

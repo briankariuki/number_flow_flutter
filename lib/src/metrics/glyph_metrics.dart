@@ -9,8 +9,7 @@ import '../core/types.dart';
 
 /// Characters known to have no descender (bottom bound = baseline). Locale
 /// digit glyphs are added dynamically by [measureGlyphMetrics].
-const String _noDescenderChars =
-    '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.:%+-~°!^*×\$€£¥₩';
+const String _noDescenderChars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.:%+-~°!^*×\$€£¥₩';
 
 final Map<String, GlyphMetrics> _cache = {};
 
@@ -30,11 +29,7 @@ String _cacheKey(TextStyle style, String extraChars, List<String>? localeDigits)
 /// Measures advance widths and vertical metrics for the character set implied
 /// by [style], [extraChars] (format/prefix/suffix chars) and [localeDigits].
 /// Results are cached by a style+charset key.
-GlyphMetrics measureGlyphMetrics(
-  TextStyle style, {
-  String extraChars = '',
-  List<String>? localeDigits,
-}) {
+GlyphMetrics measureGlyphMetrics(TextStyle style, {String extraChars = '', List<String>? localeDigits}) {
   final key = _cacheKey(style, extraChars, localeDigits);
   final cached = _cache[key];
   if (cached != null) return cached;
@@ -91,13 +86,9 @@ GlyphMetrics measureGlyphMetrics(
   // Estimate tight vertical bounds: cap-height for the top, 0 or descent for
   // the bottom depending on whether the glyph descends.
   final capHeight = -ascent * 0.72;
-  final noDescender = <String>{
-    ..._noDescenderChars.split(''),
-    if (localeDigits != null) ...localeDigits,
-  };
+  final noDescender = <String>{..._noDescenderChars.split(''), if (localeDigits != null) ...localeDigits};
   final charBounds = <String, CharBounds>{
-    for (final char in charSet)
-      char: CharBounds(top: -capHeight, bottom: noDescender.contains(char) ? 0 : descent),
+    for (final char in charSet) char: CharBounds(top: -capHeight, bottom: noDescender.contains(char) ? 0 : descent),
   };
 
   final metrics = GlyphMetrics(

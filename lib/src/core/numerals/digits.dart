@@ -71,13 +71,11 @@ int localeDigitValue(int charCode, int zeroCodePoint) {
 }
 
 /// Whether a character code is a digit in the given numbering system.
-bool isLocaleDigit(int charCode, int zeroCodePoint) =>
-    localeDigitValue(charCode, zeroCodePoint) >= 0;
+bool isLocaleDigit(int charCode, int zeroCodePoint) => localeDigitValue(charCode, zeroCodePoint) >= 0;
 
 /// Whether a single character is a digit in the given numbering system.
 /// Convenience wrapper over [localeDigitValue] for string callers.
-bool isDigitChar(String char, [int zeroCodePoint = 48]) =>
-    localeDigitValue(char.codeUnitAt(0), zeroCodePoint) >= 0;
+bool isDigitChar(String char, [int zeroCodePoint = 48]) => localeDigitValue(char.codeUnitAt(0), zeroCodePoint) >= 0;
 
 /// Counts digit characters in [text] for a given numbering system.
 int countDigits(String text, int zeroCodePoint) {

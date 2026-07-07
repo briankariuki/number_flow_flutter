@@ -14,22 +14,27 @@ const _spin = TimingConfig(duration: Duration(milliseconds: 800), curve: NumberF
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
-FlowRenderMixin _state(WidgetTester tester) =>
-    tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
+FlowRenderMixin _state(WidgetTester tester) => tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
 
 void main() {
   testWidgets('surviving digit slides to its new x (not instant) on shrink', (tester) async {
     num v = 1000;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -56,10 +61,14 @@ void main() {
     num v = 1000;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -81,16 +90,20 @@ void main() {
     num v = 1059.57;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(
-          value: v,
-          format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
-          locale: 'en_US',
-          spinTiming: _spin,
-          style: const TextStyle(fontSize: 32),
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: v,
+              format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
+              locale: 'en_US',
+              spinTiming: _spin,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     final wStart = tester.getSize(find.byType(NumberFlow)).width;
@@ -109,10 +122,14 @@ void main() {
     num v = 99;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: v, locale: 'en_US', spinTiming: _spin, style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
 
@@ -129,8 +146,7 @@ void main() {
     expect(find.bySemanticsLabel('100'), findsOneWidget);
   });
 
-  testWidgets('compact dot-removal reflow is a smooth mid-slide (not front-loaded snap)',
-      (tester) async {
+  testWidgets('compact dot-removal reflow is a smooth mid-slide (not front-loaded snap)', (tester) async {
     // 1.2K → 2K removes the "." and fraction; the "K" (literal:0) slides left.
     // The reflow uses the transform timing (450ms easeInOut), so at the halfway
     // point the K should be ~halfway — NOT ~94% done like the front-loaded spin
@@ -138,16 +154,20 @@ void main() {
     num v = 1200;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(
-          value: v,
-          format: const NumberFlowFormat.compact(maxFraction: 1),
-          locale: 'en_US',
-          spinTiming: _spin,
-          style: const TextStyle(fontSize: 32),
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: v,
+              format: const NumberFlowFormat.compact(maxFraction: 1),
+              locale: 'en_US',
+              spinTiming: _spin,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     final kStart = _state(tester).animatedXFor('literal:0')!;
@@ -166,30 +186,36 @@ void main() {
     // loaded curve would put kMid within a few px of kEnd already.
     final middle = (kStart + kEnd) / 2;
     final span = (kStart - kEnd).abs();
-    expect((kMid - middle).abs(), lessThan(span * 0.25),
-        reason: 'at t=0.5 the slide should be roughly half-done, not snapped');
+    expect(
+      (kMid - middle).abs(),
+      lessThan(span * 0.25),
+      reason: 'at t=0.5 the slide should be roughly half-done, not snapped',
+    );
 
     expect(find.bySemanticsLabel('2K'), findsOneWidget);
   });
 
-  testWidgets('content box width animates so a centered number does not jump',
-      (tester) async {
+  testWidgets('content box width animates so a centered number does not jump', (tester) async {
     // The box is sized-to-content; if its width snapped, a Center/right-aligned
     // number (or a currency "$" pinned to the left edge) would jump when the
     // width changed. The box width must animate in lockstep with the digits.
     num v = 100000;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(
-          value: v,
-          format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
-          locale: 'en_US',
-          spinTiming: _spin,
-          style: const TextStyle(fontSize: 32),
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: v,
+              format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
+              locale: 'en_US',
+              spinTiming: _spin,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     final wStart = tester.getSize(find.byType(NumberFlow)).width;
@@ -217,16 +243,20 @@ void main() {
     num v = 1;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(
-          value: v,
-          format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
-          locale: 'en_US',
-          spinTiming: _spin,
-          style: const TextStyle(fontSize: 32),
-        );
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: v,
+              format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
+              locale: 'en_US',
+              spinTiming: _spin,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
     );
     await tester.pump();
     final wStart = tester.getSize(find.byType(NumberFlow)).width;

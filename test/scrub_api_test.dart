@@ -9,12 +9,13 @@ import 'package:number_flow_flutter/src/widgets/flow_render.dart';
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
-FlowRenderMixin _flowState(WidgetTester tester) =>
-    tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
+FlowRenderMixin _flowState(WidgetTester tester) => tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
 
 Set<String> _animating(WidgetTester tester) => _flowState(tester).animatingDigitKeys;
 
@@ -41,12 +42,14 @@ void main() {
     final n = ValueNotifier<num>(420);
     addTearDown(n.dispose);
     await tester.pumpWidget(
-      _host(NumberFlow.scrub(
-        value: n,
-        locale: 'en_US',
-        style: const TextStyle(fontSize: 32),
-        tabularNums: true, // stable widths so same-count ticks never relayout
-      )),
+      _host(
+        NumberFlow.scrub(
+          value: n,
+          locale: 'en_US',
+          style: const TextStyle(fontSize: 32),
+          tabularNums: true, // stable widths so same-count ticks never relayout
+        ),
+      ),
     );
     await tester.pump();
 
@@ -68,12 +71,7 @@ void main() {
     final n = ValueNotifier<num>(99);
     addTearDown(n.dispose);
     await tester.pumpWidget(
-      _host(NumberFlow.scrub(
-        value: n,
-        locale: 'en_US',
-        style: const TextStyle(fontSize: 32),
-        tabularNums: true,
-      )),
+      _host(NumberFlow.scrub(value: n, locale: 'en_US', style: const TextStyle(fontSize: 32), tabularNums: true)),
     );
     await tester.pump();
     final w99 = tester.getSize(find.byType(NumberFlow)).width;
@@ -94,9 +92,7 @@ void main() {
   testWidgets('scrub only rolls the digits that changed', (tester) async {
     final n = ValueNotifier<num>(41234);
     addTearDown(n.dispose);
-    await tester.pumpWidget(
-      _host(NumberFlow.scrub(value: n, locale: 'en_US', style: const TextStyle(fontSize: 32))),
-    );
+    await tester.pumpWidget(_host(NumberFlow.scrub(value: n, locale: 'en_US', style: const TextStyle(fontSize: 32))));
     await tester.pump();
 
     n.value = 41235;
@@ -144,8 +140,7 @@ void main() {
     expect(find.bySemanticsLabel('7'), findsOneWidget);
   });
 
-  testWidgets('fast forward scrub across digit-count boundaries shows new digits immediately',
-      (tester) async {
+  testWidgets('fast forward scrub across digit-count boundaries shows new digits immediately', (tester) async {
     // Dragging 1 -> 150 quickly adds integer:1 then integer:2. During a scrub
     // these must appear at FULL opacity right away (they're being dragged into
     // view), not fade in slowly — otherwise a fast forward drag shows only the
@@ -153,13 +148,15 @@ void main() {
     final n = ValueNotifier<num>(1);
     addTearDown(n.dispose);
     await tester.pumpWidget(
-      _host(NumberFlow.scrub(
-        value: n,
-        locale: 'en_US',
-        tabularNums: true,
-        spinTiming: const TimingConfig(duration: Duration(milliseconds: 900), curve: NumberFlowCurve()),
-        style: const TextStyle(fontSize: 32),
-      )),
+      _host(
+        NumberFlow.scrub(
+          value: n,
+          locale: 'en_US',
+          tabularNums: true,
+          spinTiming: const TimingConfig(duration: Duration(milliseconds: 900), curve: NumberFlowCurve()),
+          style: const TextStyle(fontSize: 32),
+        ),
+      ),
     );
     await tester.pump();
     final s = _flowState(tester);
@@ -200,10 +197,14 @@ void main() {
     num value = 9;
     late StateSetter set;
     await tester.pumpWidget(
-      _host(StatefulBuilder(builder: (c, s) {
-        set = s;
-        return NumberFlow(value: value, locale: 'en_US', style: const TextStyle(fontSize: 32));
-      })),
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(value: value, locale: 'en_US', style: const TextStyle(fontSize: 32));
+          },
+        ),
+      ),
     );
     await tester.pump();
     set(() => value = 10);

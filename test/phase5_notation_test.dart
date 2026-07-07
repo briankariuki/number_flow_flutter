@@ -26,7 +26,9 @@ const _metrics = GlyphMetrics(
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
@@ -43,7 +45,10 @@ void main() {
 
     test('3_000_000 -> 3M, 1.5B', () {
       expect(chars(formatToKeyedParts(3000000, format: const NumberFlowFormat.compact(), locale: 'en_US').parts), '3M');
-      expect(chars(formatToKeyedParts(1500000000, format: const NumberFlowFormat.compact(), locale: 'en_US').parts), '1.5B');
+      expect(
+        chars(formatToKeyedParts(1500000000, format: const NumberFlowFormat.compact(), locale: 'en_US').parts),
+        '1.5B',
+      );
     });
 
     test('below 1000 is not abbreviated, integers key RTL', () {
@@ -142,12 +147,14 @@ void main() {
   group('widget', () {
     testWidgets('scientific renders and has plain-form a11y label', (tester) async {
       await tester.pumpWidget(
-        _host(const NumberFlow(
-          value: 12000,
-          format: NumberFlowFormat.scientific(maxFraction: 2),
-          locale: 'en_US',
-          style: TextStyle(fontSize: 32),
-        )),
+        _host(
+          const NumberFlow(
+            value: 12000,
+            format: NumberFlowFormat.scientific(maxFraction: 2),
+            locale: 'en_US',
+            style: TextStyle(fontSize: 32),
+          ),
+        ),
       );
       await tester.pump();
       expect(find.bySemanticsLabel('1.2E4'), findsOneWidget);
@@ -158,15 +165,19 @@ void main() {
       num v = 1200;
       late StateSetter set;
       await tester.pumpWidget(
-        _host(StatefulBuilder(builder: (c, s) {
-          set = s;
-          return NumberFlow(
-            value: v,
-            format: const NumberFlowFormat.compact(),
-            locale: 'en_US',
-            style: const TextStyle(fontSize: 32),
-          );
-        })),
+        _host(
+          StatefulBuilder(
+            builder: (c, s) {
+              set = s;
+              return NumberFlow(
+                value: v,
+                format: const NumberFlowFormat.compact(),
+                locale: 'en_US',
+                style: const TextStyle(fontSize: 32),
+              );
+            },
+          ),
+        ),
       );
       await tester.pump();
       expect(find.bySemanticsLabel('1.2K'), findsOneWidget);

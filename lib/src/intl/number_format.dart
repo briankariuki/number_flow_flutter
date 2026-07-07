@@ -41,29 +41,20 @@ sealed class NumberFlowFormat {
   }) = CurrencyFormat;
 
   /// Percent; the value is a ratio (0.856 → "86%").
-  const factory NumberFlowFormat.percent({int? maxFraction, int? minFraction, SignDisplay sign}) =
-      PercentFormat;
+  const factory NumberFlowFormat.percent({int? maxFraction, int? minFraction, SignDisplay sign}) = PercentFormat;
 
   /// Compact notation, e.g. `1200 → "1.2K"`, `3_000_000 → "3M"`.
-  const factory NumberFlowFormat.compact({int? minFraction, int? maxFraction, SignDisplay sign}) =
-      CompactFormat;
+  const factory NumberFlowFormat.compact({int? minFraction, int? maxFraction, SignDisplay sign}) = CompactFormat;
 
   /// Scientific notation, rendered `1.2×10³` (the "E" separator is rewritten to
   /// `×10` with the exponent floated as superscript).
-  const factory NumberFlowFormat.scientific({
-    int? minFraction,
-    int? maxFraction,
-    SignDisplay sign,
-  }) = ScientificFormat;
+  const factory NumberFlowFormat.scientific({int? minFraction, int? maxFraction, SignDisplay sign}) = ScientificFormat;
 
   /// Engineering notation: exponent is always a multiple of 3 (`12000 → 12×10³`).
   /// Dart `intl` has no engineering formatter, so the string is computed
   /// manually (see [formatOverride]).
-  const factory NumberFlowFormat.engineering({
-    int? minFraction,
-    int? maxFraction,
-    SignDisplay sign,
-  }) = EngineeringFormat;
+  const factory NumberFlowFormat.engineering({int? minFraction, int? maxFraction, SignDisplay sign}) =
+      EngineeringFormat;
 
   final SignDisplay sign;
 
@@ -77,13 +68,7 @@ sealed class NumberFlowFormat {
 }
 
 class DecimalFormat extends NumberFlowFormat {
-  const DecimalFormat({
-    this.minFraction,
-    this.maxFraction,
-    this.minIntegerDigits,
-    this.grouping = true,
-    super.sign,
-  });
+  const DecimalFormat({this.minFraction, this.maxFraction, this.minIntegerDigits, this.grouping = true, super.sign});
 
   final int? minFraction;
   final int? maxFraction;
@@ -237,19 +222,14 @@ final Map<String, NumberFormat> _formatterCache = {};
 /// decimal when [format] is null.
 NumberFormat getOrCreateFormatter(NumberFlowFormat? format, String? locale) {
   final key = '${locale ?? ''}|${format?.runtimeType}|${_formatKey(format)}';
-  return _formatterCache.putIfAbsent(
-    key,
-    () => (format ?? const NumberFlowFormat.decimal())._build(locale),
-  );
+  return _formatterCache.putIfAbsent(key, () => (format ?? const NumberFlowFormat.decimal())._build(locale));
 }
 
 String _formatKey(NumberFlowFormat? f) {
   return switch (f) {
     null => 'null',
-    DecimalFormat() =>
-      'dec:${f.minFraction},${f.maxFraction},${f.minIntegerDigits},${f.grouping},${f.sign}',
-    CurrencyFormat() =>
-      'cur:${f.currencyCode},${f.symbol},${f.display},${f.minFraction},${f.maxFraction},${f.sign}',
+    DecimalFormat() => 'dec:${f.minFraction},${f.maxFraction},${f.minIntegerDigits},${f.grouping},${f.sign}',
+    CurrencyFormat() => 'cur:${f.currencyCode},${f.symbol},${f.display},${f.minFraction},${f.maxFraction},${f.sign}',
     PercentFormat() => 'pct:${f.minFraction},${f.maxFraction},${f.sign}',
     CompactFormat() => 'cmp:${f.minFraction},${f.maxFraction},${f.sign}',
     ScientificFormat() => 'sci:${f.minFraction},${f.maxFraction},${f.sign}',

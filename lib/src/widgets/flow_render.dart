@@ -169,7 +169,11 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
       0,
       align,
       inputs.rawChars.isNotEmpty
-          ? KeyedLayoutOptions(localeDigitStrings: _localeDigits, rawCharsWithBidi: inputs.rawChars, direction: resolvedDir)
+          ? KeyedLayoutOptions(
+              localeDigitStrings: _localeDigits,
+              rawCharsWithBidi: inputs.rawChars,
+              direction: resolvedDir,
+            )
           : KeyedLayoutOptions(localeDigitStrings: _localeDigits),
     );
 
@@ -504,7 +508,11 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
 
   void _rebuildRepaint() {
     _repaint = Listenable.merge(
-      [for (final s in _slots) s.wheel?.listenable, ..._opacity.values, for (final x in _xAnims.values) x.listenable].nonNulls.toList(),
+      [
+        for (final s in _slots) s.wheel?.listenable,
+        ..._opacity.values,
+        for (final x in _xAnims.values) x.listenable,
+      ].nonNulls.toList(),
     );
   }
 
@@ -518,7 +526,18 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
 
     final color = i.style.color ?? const Color(0xFF000000);
     final maskHeights = computeAdaptiveMaskHeights(
-      [for (final s in _slots) CharLayout(key: s.key, char: s.char, isDigit: s.isDigit, digitValue: 0, x: s.x, width: s.width, superscript: s.superscript)],
+      [
+        for (final s in _slots)
+          CharLayout(
+            key: s.key,
+            char: s.char,
+            isDigit: s.isDigit,
+            digitValue: 0,
+            x: s.x,
+            width: s.width,
+            superscript: s.superscript,
+          ),
+      ],
       const {},
       metrics,
     );
@@ -575,11 +594,7 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
       child: content,
       builder: (context, animatedWidth, child) {
         final w = animatedWidth + trailingPad;
-        return SizedBox(
-          width: w > minWidth ? w : minWidth,
-          height: height,
-          child: child,
-        );
+        return SizedBox(width: w > minWidth ? w : minWidth, height: height, child: child);
       },
     );
 
@@ -626,7 +641,9 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
 /// surviving digits slide to their new column instead of teleporting. Driven by
 /// the transform timing.
 class _SlotX {
-  _SlotX(TickerProvider vsync, double initial) : _controller = AnimationController.unbounded(vsync: vsync), _value = ValueNotifier<double>(initial) {
+  _SlotX(TickerProvider vsync, double initial)
+    : _controller = AnimationController.unbounded(vsync: vsync),
+      _value = ValueNotifier<double>(initial) {
     _from = initial;
     _to = initial;
     _controller.addListener(_tick);

@@ -8,15 +8,15 @@ import 'package:number_flow_flutter/src/widgets/flow_render.dart';
 
 Widget _host(Widget child) => MaterialApp(
   home: Scaffold(
-    body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
   ),
 );
 
 void main() {
   testWidgets('renders and has non-zero size', (tester) async {
-    await tester.pumpWidget(
-      _host(const NumberFlow(value: 1234.5, locale: 'en_US', style: TextStyle(fontSize: 32))),
-    );
+    await tester.pumpWidget(_host(const NumberFlow(value: 1234.5, locale: 'en_US', style: TextStyle(fontSize: 32))));
     await tester.pump();
     final size = tester.getSize(find.byType(NumberFlow));
     expect(size.width, greaterThan(0));
@@ -83,11 +83,9 @@ void main() {
   });
 
   group('iOS preset motion-blur defaults', () {
-    FlowRenderMixin stateOf(WidgetTester tester) =>
-        tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
+    FlowRenderMixin stateOf(WidgetTester tester) => tester.state(find.byType(NumberFlow)) as FlowRenderMixin;
 
-    testWidgets('iOS spring enables a prominent, early-ramping blur by default',
-        (tester) async {
+    testWidgets('iOS spring enables a prominent, early-ramping blur by default', (tester) async {
       await tester.pumpWidget(
         _host(const NumberFlow(value: 5, spring: NumberFlowSpring.ios, style: TextStyle(fontSize: 32))),
       );
@@ -101,11 +99,8 @@ void main() {
       expect(i.digitSquish, 0.3);
     });
 
-    testWidgets('curve mode leaves blur off and uses the default velocity scale',
-        (tester) async {
-      await tester.pumpWidget(
-        _host(const NumberFlow(value: 5, style: TextStyle(fontSize: 32))),
-      );
+    testWidgets('curve mode leaves blur off and uses the default velocity scale', (tester) async {
+      await tester.pumpWidget(_host(const NumberFlow(value: 5, style: TextStyle(fontSize: 32))));
       await tester.pump();
       final i = stateOf(tester).debugInputs!;
       expect(i.motionBlur, 0.0);
@@ -115,14 +110,16 @@ void main() {
 
     testWidgets('explicit values override the iOS preset', (tester) async {
       await tester.pumpWidget(
-        _host(const NumberFlow(
-          value: 5,
-          spring: NumberFlowSpring.ios,
-          motionBlur: 1.0,
-          motionBlurVelocityScale: 12.0,
-          digitSquish: 0.0,
-          style: TextStyle(fontSize: 32),
-        )),
+        _host(
+          const NumberFlow(
+            value: 5,
+            spring: NumberFlowSpring.ios,
+            motionBlur: 1.0,
+            motionBlurVelocityScale: 12.0,
+            digitSquish: 0.0,
+            style: TextStyle(fontSize: 32),
+          ),
+        ),
       );
       await tester.pump();
       final i = stateOf(tester).debugInputs!;

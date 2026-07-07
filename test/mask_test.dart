@@ -57,10 +57,7 @@ void main() {
     });
 
     test('superscript entries are skipped', () {
-      final layout = [
-        makeEntry('5'),
-        makeEntry('1', superscript: true, key: 'exponentInteger:0'),
-      ];
+      final layout = [makeEntry('5'), makeEntry('1', superscript: true, key: 'exponentInteger:0')];
       final without = computeAdaptiveMaskHeights([makeEntry('5')], {}, baseMetrics);
       final withSup = computeAdaptiveMaskHeights(layout, {}, baseMetrics);
       expect(withSup.top, without.top);
@@ -73,10 +70,7 @@ void main() {
       final exiting = {'exit:y': makeEntry('y', key: 'exit:y')};
       final withExiting = computeAdaptiveMaskHeights([], exiting, baseMetrics);
       final withoutExiting = computeAdaptiveMaskHeights([], {}, baseMetrics);
-      expect(
-        withExiting.expansionBottom,
-        greaterThanOrEqualTo(withoutExiting.expansionBottom),
-      );
+      expect(withExiting.expansionBottom, greaterThanOrEqualTo(withoutExiting.expansionBottom));
     });
 
     test('expansion fills gap when dead zone < target gradient', () {

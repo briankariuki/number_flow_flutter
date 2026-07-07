@@ -29,8 +29,7 @@ void main() {
     for (var i = 0; i < 60; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
-    expect(wheel.scrollC, closeTo(targets.last.toDouble(), 0.05),
-        reason: 'wheel lands on the last scrub target');
+    expect(wheel.scrollC, closeTo(targets.last.toDouble(), 0.05), reason: 'wheel lands on the last scrub target');
     wheel.dispose();
   });
 

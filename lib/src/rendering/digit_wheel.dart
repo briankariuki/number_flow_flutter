@@ -90,8 +90,7 @@ class DigitWheel {
 
   /// Live animation delta (controller value IS the delta in both modes).
   /// Also non-zero while a stagger delay holds the digit at its start position.
-  double get _animDelta =>
-      (_controller.isAnimating || (_delayTimer?.isActive ?? false)) ? _controller.value : 0.0;
+  double get _animDelta => (_controller.isAnimating || (_delayTimer?.isActive ?? false)) ? _controller.value : 0.0;
 
   /// Effective virtual scroll position for [signedDigitOffset].
   double get scrollC => _currentDigit - _animDelta;

@@ -14,6 +14,15 @@ topics:
   - text
   - ui
 
+# Pure Dart/Flutter package (no native code) — runs on every platform.
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
+
 environment:
   sdk: ^3.9.0
   flutter: ">=3.24.0"

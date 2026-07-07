@@ -13,10 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
-  await _loadFont('Roboto', const [
-    'test/fonts/Roboto-Regular.ttf',
-    'test/fonts/Roboto-Bold.ttf',
-  ]);
+  await _loadFont('Roboto', const ['test/fonts/Roboto-Regular.ttf', 'test/fonts/Roboto-Bold.ttf']);
   await testMain();
 }
 

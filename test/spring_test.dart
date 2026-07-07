@@ -3,24 +3,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:number_flow_flutter/number_flow_flutter.dart';
 
 Widget _host(Widget child) => MaterialApp(
-      home: Scaffold(
-        body: Center(child: Directionality(textDirection: TextDirection.ltr, child: child)),
-      ),
-    );
+  home: Scaffold(
+    body: Center(
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
+    ),
+  ),
+);
 
 void main() {
   testWidgets('spring roll settles and lands on target', (tester) async {
     num value = 111;
     late StateSetter set;
-    await tester.pumpWidget(_host(StatefulBuilder(builder: (c, s) {
-      set = s;
-      return NumberFlow(
-        value: value,
-        locale: 'en_US',
-        spring: NumberFlowSpring.ios,
-        style: const TextStyle(fontSize: 32),
-      );
-    })));
+    await tester.pumpWidget(
+      _host(
+        StatefulBuilder(
+          builder: (c, s) {
+            set = s;
+            return NumberFlow(
+              value: value,
+              locale: 'en_US',
+              spring: NumberFlowSpring.ios,
+              style: const TextStyle(fontSize: 32),
+            );
+          },
+        ),
+      ),
+    );
     await tester.pump();
 
     set(() => value = 222);
