@@ -1,0 +1,21 @@
+name: number_flow_example
+description: Example app for number_flow_flutter.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  number_flow_flutter:
+    path: ../
+  performance: ^0.1.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
