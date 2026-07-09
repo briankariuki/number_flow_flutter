@@ -1,5 +1,7 @@
 # number_flow_flutter
 
+![number_flow_flutter — animated rolling numbers demo](numberflow_demo.gif)
+
 Beautiful, animated numbers for Flutter. When a value changes, each digit rolls
 to its new position like an odometer — with locale-aware formatting, smooth
 enter/exit transitions as the number grows or shrinks, an optional iOS-style

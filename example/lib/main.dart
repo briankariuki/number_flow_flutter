@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:number_flow_flutter/number_flow_flutter.dart';
-import 'package:performance/performance.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -15,7 +14,7 @@ class ExampleApp extends StatelessWidget {
     return MaterialApp(
       title: 'NumberFlow',
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
-      home: CustomPerformanceOverlay(child: const DemoPage()),
+      home: const DemoPage(),
     );
   }
 }
@@ -52,9 +51,7 @@ class _DemoPageState extends State<DemoPage> {
   bool _continuous = false;
   bool _tabular = true;
 
-  NumberFlowSpring? get _spring => _springy
-      ? NumberFlowSpring(mass: 1, stiffness: _stiffness, damping: _damping)
-      : null;
+  NumberFlowSpring? get _spring => _springy ? NumberFlowSpring(mass: 1, stiffness: _stiffness, damping: _damping) : null;
 
   TimingConfig get _spinTiming => TimingConfig(
     duration: Duration(milliseconds: _spinMs.round()),
@@ -98,19 +95,11 @@ class _DemoPageState extends State<DemoPage> {
     });
   }
 
-  NumberFlow _flow(
-    num value, {
-    NumberFlowFormat? format,
-    double fontSize = 52,
-  }) => NumberFlow(
+  NumberFlow _flow(num value, {NumberFlowFormat? format, double fontSize = 52}) => NumberFlow(
     value: value,
     format: format,
     locale: 'en_US',
-    style: TextStyle(
-      fontSize: fontSize,
-      fontWeight: FontWeight.w600,
-      color: Colors.black,
-    ),
+    style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w600, color: Colors.black),
     spring: _spring,
     spinTiming: _spinTiming,
     motionBlur: _motionBlur,
@@ -144,44 +133,26 @@ class _DemoPageState extends State<DemoPage> {
                 crossAxisSpacing: 2,
                 childAspectRatio: 2.5,
                 children: [
-                  _PreviewCell(
-                    label: 'Counter',
-                    child: _flow(_count, fontSize: 48),
-                  ),
+                  _PreviewCell(label: 'Counter', child: _flow(_count, fontSize: 48)),
                   _PreviewCell(
                     label: 'Currency',
                     child: _flow(
                       _price,
-                      format: const NumberFlowFormat.currency(
-                        currencyCode: 'USD',
-                        symbol: r'$',
-                      ),
+                      format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
                       fontSize: 48,
                     ),
                   ),
                   _PreviewCell(
                     label: 'Percent',
-                    child: _flow(
-                      _pct,
-                      format: const NumberFlowFormat.percent(),
-                      fontSize: 48,
-                    ),
+                    child: _flow(_pct, format: const NumberFlowFormat.percent(), fontSize: 48),
                   ),
                   _PreviewCell(
                     label: 'Compact',
-                    child: _flow(
-                      _count,
-                      format: const NumberFlowFormat.compact(maxFraction: 1),
-                      fontSize: 48,
-                    ),
+                    child: _flow(_count, format: const NumberFlowFormat.compact(maxFraction: 1), fontSize: 48),
                   ),
                   _PreviewCell(
                     label: 'Scientific',
-                    child: _flow(
-                      _count,
-                      format: const NumberFlowFormat.scientific(maxFraction: 2),
-                      fontSize: 48,
-                    ),
+                    child: _flow(_count, format: const NumberFlowFormat.scientific(maxFraction: 2), fontSize: 48),
                   ),
                   // Stopwatch lives in the grid too. Self-contained: owns its
                   // Ticker + setState, so the ~100Hz tick rebuilds only its cell.
@@ -199,16 +170,9 @@ class _DemoPageState extends State<DemoPage> {
                     const _Label('Scrub (drag the slider below)'),
                     NumberFlow.scrub(
                       value: _scrub,
-                      format: const NumberFlowFormat.currency(
-                        currencyCode: 'USD',
-                        symbol: r'$',
-                      ),
+                      format: const NumberFlowFormat.currency(currencyCode: 'USD', symbol: r'$'),
                       locale: 'en_US',
-                      style: const TextStyle(
-                        fontSize: 52,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.black,
-                      ),
+                      style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w600, color: Colors.black),
                       spring: _spring,
                       spinTiming: _spinTiming,
                       motionBlur: _motionBlur,
@@ -243,15 +207,9 @@ class _DemoPageState extends State<DemoPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  FilledButton.tonal(
-                    onPressed: _increment,
-                    child: const Text('+1'),
-                  ),
+                  FilledButton.tonal(onPressed: _increment, child: const Text('+1')),
                   const SizedBox(width: 12),
-                  FilledButton(
-                    onPressed: _randomize,
-                    child: const Text('Randomize'),
-                  ),
+                  FilledButton(onPressed: _randomize, child: const Text('Randomize')),
                 ],
               ),
 
@@ -268,9 +226,7 @@ class _DemoPageState extends State<DemoPage> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Continuous (odometer)'),
-                subtitle: const Text(
-                  'Lower digits sweep a full cycle on carry',
-                ),
+                subtitle: const Text('Lower digits sweep a full cycle on carry'),
                 value: _continuous,
                 onChanged: (v) => setState(() => _continuous = v),
               ),
@@ -334,9 +290,7 @@ class _DemoPageState extends State<DemoPage> {
               // Spring controls — always editable. Adjusting either
               // auto-enables spring mode (they have no effect in curve mode).
               _Slider(
-                label: _springy
-                    ? 'Spring stiffness'
-                    : 'Spring stiffness (enables spring)',
+                label: _springy ? 'Spring stiffness' : 'Spring stiffness (enables spring)',
                 value: _stiffness,
                 min: 40,
                 max: 400,
@@ -347,9 +301,7 @@ class _DemoPageState extends State<DemoPage> {
                 }),
               ),
               _Slider(
-                label: _springy
-                    ? 'Spring damping (lower = bouncier)'
-                    : 'Spring damping (enables spring)',
+                label: _springy ? 'Spring damping (lower = bouncier)' : 'Spring damping (enables spring)',
                 value: _damping,
                 min: 6,
                 max: 40,
@@ -367,9 +319,7 @@ class _DemoPageState extends State<DemoPage> {
                 child: IgnorePointer(
                   ignoring: _springy,
                   child: _Slider(
-                    label: _springy
-                        ? 'Spin duration — turn Spring OFF to use'
-                        : 'Spin duration (curve mode)',
+                    label: _springy ? 'Spin duration — turn Spring OFF to use' : 'Spin duration (curve mode)',
                     value: _spinMs,
                     min: 200,
                     max: 2000,
@@ -439,13 +389,7 @@ class _Slider extends StatelessWidget {
             Text(display, style: Theme.of(context).textTheme.labelMedium),
           ],
         ),
-        Slider(
-          value: value.clamp(min, max),
-          min: min,
-          max: max,
-          divisions: divisions,
-          onChanged: onChanged,
-        ),
+        Slider(value: value.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged),
       ],
     );
   }
@@ -472,12 +416,7 @@ class _PreviewCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(12)),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -530,16 +469,7 @@ class _FlowTuning {
       other.wheelSpacing == wheelSpacing;
 
   @override
-  int get hashCode => Object.hash(
-    spring,
-    spinTiming.duration,
-    motionBlur,
-    blurThreshold,
-    blurVelocityScale,
-    digitSquish,
-    stagger,
-    wheelSpacing,
-  );
+  int get hashCode => Object.hash(spring, spinTiming.duration, motionBlur, blurThreshold, blurVelocityScale, digitSquish, stagger, wheelSpacing);
 }
 
 /// A self-contained stopwatch: owns its [Ticker] and elapsed state so the
@@ -553,8 +483,7 @@ class _Stopwatch extends StatefulWidget {
   State<_Stopwatch> createState() => _StopwatchState();
 }
 
-class _StopwatchState extends State<_Stopwatch>
-    with SingleTickerProviderStateMixin {
+class _StopwatchState extends State<_Stopwatch> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
   Duration _elapsed = Duration.zero;
   Duration _base = Duration.zero;
@@ -608,12 +537,7 @@ class _StopwatchState extends State<_Stopwatch>
           showHours: _elapsed.inHours > 0,
           showCentiseconds: true,
           tabularNums: true,
-          style: TextStyle(
-            fontSize: widget.fontSize,
-            fontWeight: FontWeight.w600,
-            color: Colors.black,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+          style: TextStyle(fontSize: widget.fontSize, fontWeight: FontWeight.w600, color: Colors.black, fontFeatures: const [FontFeature.tabularFigures()]),
           spring: t.spring,
           spinTiming: t.spinTiming,
           motionBlur: t.motionBlur,
@@ -634,12 +558,7 @@ class _StopwatchState extends State<_Stopwatch>
               icon: Icon(_running ? Icons.pause : Icons.play_arrow),
               tooltip: _running ? 'Stop' : 'Start',
             ),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: _reset,
-              icon: const Icon(Icons.restart_alt),
-              tooltip: 'Reset',
-            ),
+            IconButton(visualDensity: VisualDensity.compact, onPressed: _reset, icon: const Icon(Icons.restart_alt), tooltip: 'Reset'),
           ],
         ),
       ],
