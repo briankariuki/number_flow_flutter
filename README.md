@@ -34,7 +34,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  number_flow_flutter: ^0.0.1
+  number_flow_flutter: ^0.1.1
 ```
 
 Then:
