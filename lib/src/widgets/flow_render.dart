@@ -378,9 +378,12 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
       }
     }
 
+    // Keys already fading out keep their opacity controller in _opacity until
+    // the fade ends. Skip them: restarting their exit would cancel the running
+    // fade and dispose the controller mid-fade, freezing the digit on screen.
     final removed = [
       for (final k in {..._wheels.keys, ..._opacity.keys})
-        if (!seenKeys.contains(k)) k,
+        if (!seenKeys.contains(k) && !_exiting.containsKey(k)) k,
     ];
     for (final k in removed) {
       _startExit(k, animate: animate);
@@ -449,6 +452,12 @@ mixin FlowRenderMixin<T extends StatefulWidget> on State<T>, TickerProviderState
       wheel?.dispose();
       _opacity.remove(key)?.dispose();
       _xAnims.remove(key)?.dispose();
+      // Drop the finished slot so the painter never draws a slot whose
+      // controllers were just disposed.
+      _slots = [
+        for (final s in _slots)
+          if (!identical(s, slot)) s,
+      ];
       if (mounted) setState(_rebuildRepaint);
     }
 
