@@ -7,3 +7,6 @@ linter:
   rules:
     - prefer_const_constructors
     - prefer_final_locals
+analyzer:
+  exclude:
+    - build/**
