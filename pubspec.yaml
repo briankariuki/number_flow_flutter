@@ -2,7 +2,7 @@ name: number_flow_flutter
 description: >-
   Beautiful animated numbers for Flutter — digit-by-digit rolling transitions
   with locale-aware formatting, springs, and motion blur.
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/briankariuki/number_flow_flutter
 repository: https://github.com/briankariuki/number_flow_flutter
 issue_tracker: https://github.com/briankariuki/number_flow_flutter/issues

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1
+
+### Fixed
+
+- A digit that was fading out could stay on screen as a "ghost" when the widget
+  was rebuilt before the fade finished (for example `15.50` → `5.50` with a
+  parent rebuild in the same frame, common with `NumberFlow.scrub` chart
+  scrubbers). The exiting digit now always finishes its fade and is removed.
+
 ## 0.1.0
 
 Initial release.
